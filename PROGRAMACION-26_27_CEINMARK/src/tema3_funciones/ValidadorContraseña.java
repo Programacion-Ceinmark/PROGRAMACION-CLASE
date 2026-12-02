@@ -11,7 +11,7 @@ public class ValidadorContraseña {
 	public static boolean tieneMayuscula(String contra) {
 		for (int i = 0; i < contra.length(); i++) {
 			char c = contra.charAt(i);
-			if (c >= 'A' && c <= 'Z') {
+			if ((c >= 'A' && c <= 'Z')) {
 				return true;
 			}
 		}
