@@ -35,11 +35,13 @@ public class CadenasChar {
 	}
 	
 	public static void main(String[] args) {
+		// Cosas que piden antes de los métodos/funciones
 		Scanner teclado = new Scanner(System.in);
 		System.out.print("Introduce la palabra: ");
 		String palabra = teclado.nextLine().toLowerCase();
 		char[] letrasPalabra = palabra.toCharArray();
-		
+
+		// Llamada a funciones
 		System.out.println("Número de vocales: " + contarVocales(letrasPalabra));
 		System.out.println("¿Es palíndroma?: " + (esPalindromo(letrasPalabra) ? "Sí":"No"));
 		
@@ -47,6 +49,7 @@ public class CadenasChar {
 		char antigua = teclado.next().toLowerCase().charAt(0);
 		System.out.print("¿Por cuál quieres cambiarla?: ");
 		char nueva = teclado.next().toLowerCase().charAt(0);
+		
 		sustituirCaracter(letrasPalabra, antigua, nueva);
 		System.out.println(new String(letrasPalabra));
 		
