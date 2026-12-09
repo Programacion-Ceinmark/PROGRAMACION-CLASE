@@ -35,7 +35,7 @@ public class JuegoAhorcado {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        char[] secreta = {'p', 'r', 'o', 'g', 'r', 'a', 'm', 'a'};
+        char[] secreta = {'s', 'a', 'l', 't', 'a', 'm', 'o', 'n', 't', 'e', 's'};
         char[] progreso = new char[secreta.length];
 
         // Inicializamos el progreso con guiones bajos
