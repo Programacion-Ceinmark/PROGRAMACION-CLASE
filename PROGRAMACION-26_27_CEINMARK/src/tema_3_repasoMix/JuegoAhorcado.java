@@ -36,6 +36,25 @@ public class JuegoAhorcado {
 		return acierto;
 	}
 	
+	// FUNCIONES PARA LA GESTIÓN DE FALLOS
+	public static void mostrarFallos(char[] letrasFalladas, int fallos_permitidos) {
+		System.out.print("Letras falladas: ");
+		for (int i = 0; i < fallos_permitidos; i++) {
+			System.out.print(letrasFalladas[i] + " ");
+		}
+		System.out.println(); // salto de línea
+	}
+	
+	public static boolean yaFallado(char[] letrasF, int total_f, char letra_intro) {
+		for (int i = 0; i < letrasF.length; i++) {
+			if (letrasF[i] == letra_intro) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	
 	public static void main(String[] args) {
 		Scanner teclado = new Scanner(System.in);
 		
@@ -50,21 +69,31 @@ public class JuegoAhorcado {
 		
 		int fallos = 0;
 		final int MAX_FALLOS = 6;
+		char[] letrasFalladas = new char[MAX_FALLOS];
 		
 		// hasta que el usuario no supere el límite de fallos y no haya adivinado la palabra
 		// hace cosas
 		while (fallos < MAX_FALLOS && !estaCompleto(progreso)) {
 			System.out.println("\nFALLOS: " + fallos + " / " + MAX_FALLOS);
+			if (fallos > 0) {
+				mostrarFallos(letrasFalladas, MAX_FALLOS);
+			}
 			mostrarProgreso(progreso);
 			
 			// Pedida de la letra
 			System.out.print("Introduce una letra: ");
 			char letra = teclado.next().toLowerCase().charAt(0);
 			
+			if (yaFallado(letrasFalladas, MAX_FALLOS, letra)) {
+				System.out.println("Ya has fallado con la letra '" + letra + "' antes! Vuelve a intentarlo jefe");
+				continue; // sigue con la ejecución del programa
+			}
+			
 			// Comprobamos si adivina o no
 			if (comprobarLetra(secreta, progreso, letra)) {
 				System.out.println("ACIERTO!");
 			}else { // en caso de no adivinar -> incrementar los fallos
+				letrasFalladas[fallos] = letra;
 				fallos++;
 				System.out.println("LETRA INCORRECTA!");
 			}
